@@ -1,4 +1,18 @@
+
 const el = (id) => document.getElementById(id);
+
+function showMessage(text, success) {
+  el("message").textContent = text;
+  el("message").style.color = success ? "green" : ""; 
+}
+
+
+function setMode(creating) {
+  el("confirmBox").hidden = !creating;
+  el("confirm").value = "";
+  el("login").textContent = creating ? "Back to log in" : "Log in";
+  showMessage("");
+}
 
 async function send(path) {
   const res = await fetch("/api/auth/" + path, {
@@ -8,41 +22,41 @@ async function send(path) {
   });
   const data = await res.json();
   if (!res.ok) {
-    el("message").textContent = data.error;
+    showMessage(data.error);
   } else if (path === "login") {
     window.location.href = "index.html";
   } else {
-    el("confirmBox").hidden = true;
+    setMode(false);
     el("password").value = "";
-    el("confirm").value = "";
-    el("message").textContent = "Account created successfully. Please log in.";
+    showMessage("Account created successfully. Please log in.", true);
   }
 }
 
 function register() {
-  // First click only shows the confirm password box
   if (el("confirmBox").hidden) {
-    el("confirmBox").hidden = false;
-    el("message").textContent = "Confirm your password, then click Create account again.";
+    setMode(true);
     el("confirm").focus();
-    return;
+  } else if (el("password").value !== el("confirm").value) {
+    showMessage("Passwords do not match.");
+  } else {
+    send("register");
   }
-  if (el("password").value !== el("confirm").value) {
-    el("message").textContent = "Passwords do not match.";
-    return;
-  }
-  send("register");
 }
 
 function login() {
-  el("confirmBox").hidden = true;
-  send("login");
+  if (!el("confirmBox").hidden) {
+    setMode(false);
+  } else {
+    send("login");
+  }
 }
 
 el("login").addEventListener("click", login);
 el("register").addEventListener("click", register);
 el("password").addEventListener("keydown", (e) => {
-  if (e.key === "Enter") login();
+  if (e.key !== "Enter") return;
+  if (el("confirmBox").hidden) login();
+  else register();
 });
 el("confirm").addEventListener("keydown", (e) => {
   if (e.key === "Enter") register();
