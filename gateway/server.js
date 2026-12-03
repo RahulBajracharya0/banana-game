@@ -51,7 +51,8 @@ const signIn = (url) => async (req, res) => {
   res.json({ ok: true });
 };
 
-app.post("/api/auth/register", signIn(AUTH + "/register"));
+
+app.post("/api/auth/register", forward(AUTH + "/register"));
 app.post("/api/auth/login", signIn(AUTH + "/login"));
 app.post("/api/auth/logout", (req, res) => req.session.destroy(() => res.json({ ok: true })));
 app.get("/api/auth/me", requireLogin, (req, res) => res.json({ username: req.session.username }));

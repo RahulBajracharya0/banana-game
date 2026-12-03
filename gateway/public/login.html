@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Written with help from Claude (Anthropic), adapted by me. -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -21,13 +22,18 @@
     <section class="auth-form">
       <div class="auth-card">
         <h2>Join the game</h2>
-        <p class="hint">Log in, or create an account in one step.</p>
+        <p class="hint">Log in, or create an account.</p>
 
         <label for="username">Username</label>
         <input id="username" class="field" autocomplete="username">
 
         <label for="password">Password</label>
         <input id="password" class="field" type="password" autocomplete="current-password">
+
+        <div id="confirmBox" hidden>
+          <label for="confirm">Confirm password</label>
+          <input id="confirm" class="field" type="password" autocomplete="new-password">
+        </div>
 
         <div class="auth-actions">
           <button id="login" class="primary">Log in</button>
