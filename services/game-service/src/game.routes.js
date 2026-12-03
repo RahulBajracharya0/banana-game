@@ -1,5 +1,5 @@
 const express = require("express");
-const { getPuzzle } = require("../services/bananaApi");
+const { getPuzzle } = require("./bananaApi");
 
 const router = express.Router();
 

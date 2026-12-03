@@ -1,5 +1,5 @@
 
-const config = require("../config");
+const config = require("./config");
 
 async function getPuzzle() {
   const response = await fetch(config.bananaApiUrl);

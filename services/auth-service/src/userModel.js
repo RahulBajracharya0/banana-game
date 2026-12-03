@@ -1,4 +1,4 @@
-const db = require("../db/database");
+const db = require("./database");
 
 function findByUsername(username) {
   return db.prepare("SELECT * FROM users WHERE username = ?").get(username);

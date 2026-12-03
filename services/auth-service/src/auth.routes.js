@@ -1,6 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
-const users = require("../models/userModel");
+const users = require("./userModel");
 
 const router = express.Router();
 const SALT_ROUNDS = 10;
@@ -15,9 +15,7 @@ router.post("/register", async (req, res) => {
   }
   const hash = await bcrypt.hash(password, SALT_ROUNDS);
   const id = users.create(username, hash);
-  req.session.userId = id;
-  req.session.username = username;
-  res.json({ ok: true });
+  res.json({ id: Number(id), username });
 });
 
 router.post("/login", async (req, res) => {
@@ -26,18 +24,7 @@ router.post("/login", async (req, res) => {
   if (!user || !(await bcrypt.compare(password, user.password_hash))) {
     return res.status(401).json({ error: "Wrong username or password" });
   }
-  req.session.userId = user.id;
-  req.session.username = user.username;
-  res.json({ ok: true });
-});
-
-router.post("/logout", (req, res) => {
-  req.session.destroy(() => res.json({ ok: true }));
-});
-
-router.get("/me", (req, res) => {
-  if (!req.session.userId) return res.status(401).json({ error: "Not logged in" });
-  res.json({ username: req.session.username });
+  res.json({ id: user.id, username: user.username });
 });
 
 module.exports = router;

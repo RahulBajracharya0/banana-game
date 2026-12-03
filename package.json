@@ -1,11 +1,12 @@
 {
   "name": "banana-game",
   "version": "1.0.0",
-  "description": "Banana puzzle game: Node.js, Express and SQLite (CIS046-3)",
-  "main": "server.js",
+  "description": "Banana puzzle game: Node.js, Express and SQLite microservices (CIS046-3)",
+  "main": "start.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node --watch server.js",
+    "start": "node start.js",
+    "dev": "node --watch start.js",
+    "migrate": "node scripts/migrate.js",
     "test:api": "node scripts/test-api.js"
   },
   "keywords": [],
